@@ -1,0 +1,18 @@
+server:
+  port: 8382
+
+spring:
+  application:
+    name: marks-service
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    consumer:
+      group-id: marks-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    listener:
+      auto-startup: ${KAFKA_ENABLED:false}
+
+kafka:
+  topic: student-events

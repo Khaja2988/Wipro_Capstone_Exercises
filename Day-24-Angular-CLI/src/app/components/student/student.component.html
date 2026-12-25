@@ -1,0 +1,40 @@
+<section class="card">
+  <div class="header-row">
+    <div>
+      <h2>Student Component ({{ students.length }} Records)</h2>
+      <p class="muted">Rendered using Angular 19 <code>&#64;for</code> control flow &amp; interpolation</p>
+    </div>
+    <div class="avg-box">Class Average: <strong>{{ averageMarks }}%</strong></div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Student Name</th>
+          <th>Department</th>
+          <th>Email</th>
+          <th>Marks</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (s of students; track s.studentId) {
+          <tr>
+            <td>#{{ s.studentId }}</td>
+            <td><strong>{{ s.studentName }}</strong></td>
+            <td><span class="badge dept">{{ s.department }}</span></td>
+            <td class="muted">{{ s.email }}</td>
+            <td>{{ s.marks }}</td>
+            <td>
+              <span class="badge" [class.pass]="s.marks >= 40">
+                {{ s.marks >= 40 ? 'PASS' : 'FAIL' }}
+              </span>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

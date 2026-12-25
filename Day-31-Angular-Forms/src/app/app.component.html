@@ -1,0 +1,59 @@
+<header class="header">
+  <div class="container">
+    <h1>Day 31 — Angular Forms (Template-Driven &amp; Reactive)</h1>
+    <p>Side-by-side comparison of <code>FormsModule</code> and <code>ReactiveFormsModule</code> with built-in &amp; custom validators</p>
+  </div>
+</header>
+
+<main class="container page-stack">
+  <section class="forms-grid">
+    <app-template-driven-form (studentRegistered)="onStudentRegistered($event)"></app-template-driven-form>
+    <app-reactive-form (studentRegistered)="onStudentRegistered($event)"></app-reactive-form>
+  </section>
+
+  <section class="table-card">
+    <div class="table-head">
+      <h2>Submitted Student Registrations ({{ submissions().length }})</h2>
+      @if (submissions().length > 0) {
+        <button type="button" class="clear-btn" (click)="clearSubmissions()">Clear</button>
+      }
+    </div>
+
+    @if (submissions().length > 0) {
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Form Type</th>
+              <th>Name</th>
+              <th>Department</th>
+              <th>Email</th>
+              <th>Marks</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (s of submissions(); track s.id) {
+              <tr>
+                <td>{{ s.id }}</td>
+                <td>
+                  <span class="type-pill" [class.reactive]="s.formType === 'Reactive'">
+                    {{ s.formType }}
+                  </span>
+                </td>
+                <td><strong>{{ s.studentName }}</strong></td>
+                <td>{{ s.department }}</td>
+                <td>{{ s.email }}</td>
+                <td>{{ s.marks }}/100</td>
+                <td>{{ s.submittedAt }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <p class="empty">Submit either form above to see validated student registrations here.</p>
+    }
+  </section>
+</main>

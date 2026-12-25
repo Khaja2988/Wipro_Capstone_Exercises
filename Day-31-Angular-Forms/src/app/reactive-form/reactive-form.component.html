@@ -1,0 +1,67 @@
+<section class="form-card">
+  <div class="card-head">
+    <div>
+      <span class="tag">ReactiveFormsModule</span>
+      <h2>Reactive Form (FormBuilder)</h2>
+    </div>
+    <span class="status-pill" [class.valid]="studentForm.valid">
+      {{ studentForm.valid ? 'VALID' : 'INVALID' }}
+    </span>
+  </div>
+
+  <form [formGroup]="studentForm" (ngSubmit)="onSubmit()" novalidate class="fields">
+    <div class="field">
+      <label for="rf-name">Student Name *</label>
+      <input id="rf-name" type="text" formControlName="studentName" placeholder="e.g. Kiran Patel" />
+      @if (f.studentName.invalid && f.studentName.touched) {
+        <small class="err">
+          @if (f.studentName.errors?.['required']) { Name is required. }
+          @else if (f.studentName.errors?.['whitespaceOnly']) { Name cannot be only spaces. }
+          @else if (f.studentName.errors?.['minlength']) { Minimum 3 characters required. }
+        </small>
+      }
+    </div>
+
+    <div class="field">
+      <label for="rf-dept">Department *</label>
+      <select id="rf-dept" formControlName="department">
+        @for (d of departments; track d) {
+          <option [value]="d">{{ d }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="rf-email">Email *</label>
+      <input id="rf-email" type="email" formControlName="email" placeholder="kiran@example.com" />
+      @if (f.email.invalid && f.email.touched) {
+        <small class="err">
+          @if (f.email.errors?.['required']) { Email is required. }
+          @else if (f.email.errors?.['email']) { Enter a valid email address. }
+        </small>
+      }
+    </div>
+
+    <div class="field">
+      <label for="rf-marks">Marks (0–100) *</label>
+      <input id="rf-marks" type="number" formControlName="marks" />
+      @if (f.marks.invalid && f.marks.touched) {
+        <small class="err">
+          @if (f.marks.errors?.['required']) { Marks are required. }
+          @else { Marks must be between 0 and 100. }
+        </small>
+      }
+    </div>
+
+    <div class="meta-row">
+      <span>Dirty: <strong>{{ studentForm.dirty }}</strong></span>
+      <span>Touched: <strong>{{ studentForm.touched }}</strong></span>
+      <span>Status: <strong>{{ studentForm.status }}</strong></span>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn btn-teal">Submit (Reactive)</button>
+      <button type="button" class="btn btn-ghost" (click)="onReset()">Reset</button>
+    </div>
+  </form>
+</section>

@@ -1,0 +1,39 @@
+<article
+  class="student-card"
+  [class.selected]="isSelected"
+  (click)="onSelect()"
+  role="button"
+  tabindex="0"
+  (keydown.enter)="onSelect()"
+  (keydown.space)="onSelect(); $event.preventDefault()"
+>
+  <div class="card-top">
+    <span class="avatar">{{ student.studentName.charAt(0) }}</span>
+    <div class="identity">
+      <h3>{{ student.studentName }}</h3>
+      <span class="dept-badge">{{ student.department }}</span>
+    </div>
+    <span class="grade-pill" [class.top-grade]="student.marks >= 85">{{ grade }}</span>
+  </div>
+
+  <p class="email">{{ student.email }}</p>
+
+  <div class="card-stats">
+    <div>
+      <span class="label">ID</span>
+      <strong>#{{ student.studentId }}</strong>
+    </div>
+    <div>
+      <span class="label">Marks</span>
+      <strong>{{ student.marks }}/100</strong>
+    </div>
+    <div>
+      <span class="label">Endorsements</span>
+      <strong>{{ student.endorsements }}</strong>
+    </div>
+  </div>
+
+  <div class="card-footer">
+    <span class="status-text">{{ isSelected ? 'Selected (Active)' : 'Click to inspect →' }}</span>
+  </div>
+</article>

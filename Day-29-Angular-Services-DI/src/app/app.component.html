@@ -1,0 +1,57 @@
+<header class="header">
+  <div class="container header-inner">
+    <div>
+      <h1>Day 29 — Angular Services &amp; Dependency Injection</h1>
+      <p>Singleton <code>StudentService</code> + <code>LoggerService</code> shared across independent components via Angular DI</p>
+    </div>
+    <span class="di-badge">&#64;Injectable(&#123; providedIn: 'root' &#125;)</span>
+  </div>
+</header>
+
+<main class="container stack">
+  <section class="stats-grid">
+    <div class="stat-card">
+      <span class="stat-label">Total Students (from StudentService)</span>
+      <strong>{{ studentService.totalCount() }}</strong>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Average Marks</span>
+      <strong>{{ studentService.averageMarks() }}%</strong>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Top Scorer</span>
+      <strong>
+        @if (studentService.topScorer(); as top) {
+          {{ top.studentName }} ({{ top.marks }})
+        } @else {
+          —
+        }
+      </strong>
+    </div>
+  </section>
+
+  <app-student-form></app-student-form>
+
+  <app-student-list></app-student-list>
+
+  <section class="log-panel">
+    <div class="log-head">
+      <h2>LoggerService Activity (Injected into StudentService)</h2>
+      <button type="button" class="clear-btn" (click)="loggerService.clear()">Clear Logs</button>
+    </div>
+
+    @if (loggerService.logs().length > 0) {
+      <ul class="log-list">
+        @for (entry of loggerService.logs(); track entry.id) {
+          <li>
+            <span class="action" [class]="'action-' + entry.action.toLowerCase()">{{ entry.action }}</span>
+            <span class="msg">{{ entry.message }}</span>
+            <span class="time">{{ entry.timestamp }}</span>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="no-logs">Perform any CRUD operation above to see LoggerService logs.</p>
+    }
+  </section>
+</main>

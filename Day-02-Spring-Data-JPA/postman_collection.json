@@ -1,0 +1,122 @@
+{
+  "info": {
+    "name": "Day-02 Spring Data JPA Students",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Create Student (POST)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8091/students",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Asha\",\n  \"department\": \"CSE\",\n  \"email\": \"asha@example.com\",\n  \"marks\": 85\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "2. Create Second Student (POST)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8091/students",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Rahul\",\n  \"department\": \"ECE\",\n  \"email\": \"rahul@example.com\",\n  \"marks\": 74\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "3. Get All Students (GET)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8091/students",
+        "header": []
+      }
+    },
+    {
+      "name": "4. Get Student By ID (GET)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8091/students/1",
+        "header": []
+      }
+    },
+    {
+      "name": "5. Find By Department (GET)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8091/students/department/CSE",
+        "header": []
+      }
+    },
+    {
+      "name": "6. Find By Student Name (GET)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8091/students/name/Asha",
+        "header": []
+      }
+    },
+    {
+      "name": "7. Find By Marks Greater Than (GET)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8091/students/marks-greater-than/80",
+        "header": []
+      }
+    },
+    {
+      "name": "8. Update Student (PUT)",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:8091/students/1",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Asha\",\n  \"department\": \"CSE\",\n  \"email\": \"asha@example.com\",\n  \"marks\": 92\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "9. Delete Student (DELETE)",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:8091/students/1",
+        "header": []
+      }
+    }
+  ]
+}

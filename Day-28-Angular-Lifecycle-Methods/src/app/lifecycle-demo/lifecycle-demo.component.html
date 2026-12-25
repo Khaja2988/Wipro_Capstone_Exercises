@@ -1,0 +1,29 @@
+<div class="demo-card">
+  <div class="demo-top">
+    <div>
+      <span class="badge">Child Component Active</span>
+      <h3 #viewHeading>{{ studentName }} — {{ marks }}/100</h3>
+    </div>
+    <div class="timer-pill">Alive: {{ aliveSeconds }}s</div>
+  </div>
+
+  <div class="metrics">
+    <div class="metric">
+      <span>&#64;Input() Student</span>
+      <strong>{{ studentName }}</strong>
+    </div>
+    <div class="metric">
+      <span>&#64;Input() Marks</span>
+      <strong>{{ marks }}</strong>
+    </div>
+    <div class="metric">
+      <span>&#64;Input() Update Count</span>
+      <strong>{{ cycleCount }}</strong>
+    </div>
+  </div>
+
+  <div class="projected-box">
+    <span class="projected-label">Projected &lt;ng-content&gt; slot:</span>
+    <ng-content></ng-content>
+  </div>
+</div>

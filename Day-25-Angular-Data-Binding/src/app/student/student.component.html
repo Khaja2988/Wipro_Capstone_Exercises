@@ -1,0 +1,129 @@
+<div class="grid">
+  <!-- Exercise 6: Student Profile Card (Interpolation + Property Binding + Event Binding) -->
+  <section class="card profile-card">
+    <div class="profile-top">
+      <img
+        [src]="avatarUrl"
+        [alt]="studentName"
+        [title]="avatarTooltip"
+        class="avatar"
+      />
+      <div>
+        <span class="pill">{{ studentId }}</span>
+        <h2>{{ studentName }}</h2>
+        <p class="muted">{{ department }} &middot; {{ email }}</p>
+      </div>
+    </div>
+
+    <p class="bio">{{ bio }}</p>
+
+    <div class="progress-wrap">
+      <div class="progress-labels">
+        <span>Marks (<strong>{{ marks }}</strong> / 100)</span>
+        <span class="badge" [class.pass]="passed" [class.fail]="!passed">
+          Grade {{ grade }} &middot; {{ passed ? 'PASS' : 'FAIL' }}
+        </span>
+      </div>
+      <!-- Property Binding: [style.width.%] -->
+      <div class="progress-track">
+        <div class="progress-fill" [style.width.%]="marks" [class.low]="!passed"></div>
+      </div>
+    </div>
+
+    <!-- Exercise 4: Event Binding (click) -->
+    <div class="btn-row">
+      <button type="button" class="btn" (click)="endorseStudent()">
+        Endorse ({{ endorsements }})
+      </button>
+      <button type="button" class="btn secondary" [disabled]="profileLocked || marks >= 100" (click)="addBonusMarks()">
+        +5 Bonus Marks
+      </button>
+      <button type="button" class="btn outline" (click)="toggleLock()">
+        {{ profileLocked ? 'Unlock Editor' : 'Lock Editor' }}
+      </button>
+    </div>
+
+    <div class="event-log">{{ lastEventLog }}</div>
+  </section>
+
+  <!-- Exercise 5: Two-Way Data Binding using [(ngModel)] -->
+  <section class="card">
+    <h3>Two-Way Binding Editor (<code>[(ngModel)]</code>)</h3>
+    <p class="muted sub">Edit any field below to see the Student Profile update instantaneously.</p>
+
+    <div class="form-group">
+      <label for="s-name">Student Name</label>
+      <input id="s-name" [(ngModel)]="studentName" [disabled]="profileLocked" />
+    </div>
+
+    <div class="two-tight">
+      <div class="form-group">
+        <label for="s-dept">Department</label>
+        <select id="s-dept" [(ngModel)]="department" [disabled]="profileLocked">
+          <option value="CSE">CSE</option>
+          <option value="ECE">ECE</option>
+          <option value="IT">IT</option>
+          <option value="CS&IT">CS&amp;IT</option>
+          <option value="MECH">MECH</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="s-marks">Marks (0&ndash;100)</label>
+        <input id="s-marks" type="number" min="0" max="100" [(ngModel)]="marks" [disabled]="profileLocked" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="s-email">Email</label>
+      <input id="s-email" type="email" [(ngModel)]="email" [disabled]="profileLocked" />
+    </div>
+
+    <div class="form-group">
+      <label for="s-bio">Profile Bio</label>
+      <textarea id="s-bio" rows="3" [(ngModel)]="bio" [disabled]="profileLocked"></textarea>
+    </div>
+
+    <button type="button" class="btn secondary" (click)="resetProfile()">Reset Defaults</button>
+  </section>
+</div>
+
+<!-- Quick reference summary of all 4 binding types demonstrated -->
+<section class="card summary">
+  <h3>Data Binding Summary</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Exercise</th>
+        <th>Binding Type</th>
+        <th>Syntax</th>
+        <th>Used In Profile Above</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Ex 2</td>
+        <td><strong>Interpolation</strong></td>
+        <td><code ngNonBindable>{{ expression }}</code></td>
+        <td>Name, ID, department, email, grade, marks</td>
+      </tr>
+      <tr>
+        <td>Ex 3</td>
+        <td><strong>Property Binding</strong></td>
+        <td><code>[property]="value"</code></td>
+        <td>Avatar <code>[src]</code>, <code>[disabled]</code>, progress bar <code>[style.width.%]</code></td>
+      </tr>
+      <tr>
+        <td>Ex 4</td>
+        <td><strong>Event Binding</strong></td>
+        <td><code>(event)="handler()"</code></td>
+        <td>Endorse, +5 Bonus Marks, Lock/Unlock, Reset buttons</td>
+      </tr>
+      <tr>
+        <td>Ex 5</td>
+        <td><strong>Two-Way Binding</strong></td>
+        <td><code>[(ngModel)]="prop"</code></td>
+        <td>Live Student Profile Editor form (<code>FormsModule</code>)</td>
+      </tr>
+    </tbody>
+  </table>
+</section>

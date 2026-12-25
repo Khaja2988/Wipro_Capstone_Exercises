@@ -1,0 +1,63 @@
+{
+  "info": {
+    "name": "Day-04 Exception Handling & Validation",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Create Valid Student (201)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8093/students",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Asha\",\n  \"department\": \"CSE\",\n  \"email\": \"asha@example.com\",\n  \"marks\": 85\n}",
+          "options": {"raw": {"language": "json"}}
+        }
+      }
+    },
+    {
+      "name": "2. StudentNotFoundException (404)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8093/students/99",
+        "header": []
+      }
+    },
+    {
+      "name": "3. DuplicateStudentException (409)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8093/students",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Asha Copy\",\n  \"department\": \"CSE\",\n  \"email\": \"asha@example.com\",\n  \"marks\": 75\n}",
+          "options": {"raw": {"language": "json"}}
+        }
+      }
+    },
+    {
+      "name": "4. InvalidMarksException (400)",
+      "request": {
+        "method": "PATCH",
+        "url": "http://localhost:8093/students/1/marks?marks=120",
+        "header": []
+      }
+    },
+    {
+      "name": "5. @Valid Validation Errors (400)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8093/students",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"\",\n  \"department\": \"\",\n  \"email\": \"not-an-email\",\n  \"marks\": 150\n}",
+          "options": {"raw": {"language": "json"}}
+        }
+      }
+    }
+  ]
+}

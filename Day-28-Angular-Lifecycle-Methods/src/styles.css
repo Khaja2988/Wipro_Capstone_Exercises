@@ -1,0 +1,26 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: #f1f5f9; color: #0f172a; line-height: 1.5; }
+.header { background: linear-gradient(120deg, #1d4ed8, #7c3aed); color: #fff; padding: 20px 28px; }
+.header h1 { font-size: 22px; }
+.header p { color: #dbeafe; font-size: 13.5px; margin-top: 3px; }
+.container { max-width: 1120px; margin: 0 auto; padding: 24px 20px; }
+
+.log-entry {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  background: #1e293b;
+  border-left: 3px solid #38bdf8;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 12.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.log-entry.phase-init { border-left-color: #22c55e; }
+.log-entry.phase-change { border-left-color: #f59e0b; }
+.log-entry.phase-check { border-left-color: #38bdf8; }
+.log-entry.phase-destroy { border-left-color: #ef4444; }
+.log-entry .seq { color: #94a3b8; min-width: 30px; }
+.log-entry .hook-name { color: #f8fafc; font-weight: 700; min-width: 185px; }
+.log-entry .hook-detail { color: #cbd5e1; flex: 1; }
+.log-entry .hook-time { color: #64748b; font-size: 11px; flex-shrink: 0; }

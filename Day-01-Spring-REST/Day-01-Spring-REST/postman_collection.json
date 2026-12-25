@@ -1,0 +1,66 @@
+{
+  "info": {
+    "name": "Day-01 Students",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8090/students",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"studentName\":\"Asha\",\"department\":\"CSE\",\"email\":\"asha@example.com\",\"marks\":85}"
+        }
+      }
+    },
+    {
+      "name": "Get all",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8090/students",
+        "header": []
+      }
+    },
+    {
+      "name": "Get by id",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8090/students/1",
+        "header": []
+      }
+    },
+    {
+      "name": "Update",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:8090/students/1",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"studentName\":\"Asha\",\"department\":\"CSE\",\"email\":\"asha@example.com\",\"marks\":92}"
+        }
+      }
+    },
+    {
+      "name": "Delete",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:8090/students/1",
+        "header": []
+      }
+    }
+  ]
+}

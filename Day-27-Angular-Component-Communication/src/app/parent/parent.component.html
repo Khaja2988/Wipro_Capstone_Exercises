@@ -1,0 +1,84 @@
+<header class="header">
+  <div class="container header-inner">
+    <div>
+      <h1>Day 27 — Angular Nested Components &amp; Communication</h1>
+      <p>Exercises 1–5: ParentComponent, ChildComponent, &#64;Input, &#64;Output, EventEmitter &amp; Reusable StudentCard</p>
+    </div>
+    <div class="summary-pills">
+      <span class="pill">Students: {{ students.length }}</span>
+      <span class="pill">Total Endorsements: {{ totalEndorsements }}</span>
+    </div>
+  </div>
+</header>
+
+<main class="container parent-shell">
+  <div class="banner">
+    <span class="tag">ParentComponent</span>
+    <p>
+      Holds the <strong>students</strong> array, passes each item to reusable <code>&lt;app-student-card&gt;</code>
+      instances via <code>&#64;Input()</code>, forwards the selected student to <code>&lt;app-child&gt;</code>,
+      and listens for child events via <code>&#64;Output()</code> + <code>EventEmitter</code>.
+    </p>
+  </div>
+
+  @if (lastReportedStudent) {
+    <div class="received-banner">
+      <strong>Last Received from Child (&#64;Output):</strong>
+      {{ lastReportedStudent.studentName }} (#{{ lastReportedStudent.studentId }}) —
+      {{ lastReportedStudent.department }} | Marks: {{ lastReportedStudent.marks }}/100 |
+      Endorsements: {{ lastReportedStudent.endorsements }}
+    </div>
+  }
+
+  <section class="section-block">
+    <div class="section-heading">
+      <h2>Reusable Student Cards (Exercises 4 &amp; 5)</h2>
+      <span class="hint">Click any card to emit <code>(cardSelected)</code> back to Parent</span>
+    </div>
+
+    <div class="cards-grid">
+      @for (s of students; track s.studentId) {
+        <app-student-card
+          [student]="s"
+          [isSelected]="selectedStudent?.studentId === s.studentId"
+          (cardSelected)="onCardSelected($event)"
+        ></app-student-card>
+      }
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-heading">
+      <h2>Nested Child Component (Exercises 1, 2 &amp; 3)</h2>
+      <span class="hint">Bound with <code>[student]="selectedStudent"</code> and <code>(studentSelected)</code> / <code>(endorse)</code></span>
+    </div>
+
+    <app-child
+      [student]="selectedStudent"
+      (studentSelected)="onChildReportedStudent($event)"
+      (endorse)="onEndorseStudent($event)"
+      (clearSelection)="onClearSelection()"
+    ></app-child>
+  </section>
+
+  <section class="section-block log-card">
+    <div class="section-heading">
+      <h2>Live &#64;Input / &#64;Output Communication Log</h2>
+      <button type="button" class="clear-log-btn" (click)="clearLog()">Clear Log</button>
+    </div>
+
+    @if (eventLog.length > 0) {
+      <ul class="event-list">
+        @for (item of eventLog; track $index) {
+          <li [class.out]="item.direction === 'OUTPUT'">
+            <span class="dir">{{ item.direction }}</span>
+            <span class="msg">{{ item.message }}</span>
+            <span class="time">{{ item.time }}</span>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="no-events">Interact with a StudentCard or ChildComponent button to log communication events.</p>
+    }
+  </section>
+</main>

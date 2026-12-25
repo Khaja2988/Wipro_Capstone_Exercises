@@ -1,0 +1,18 @@
+server:
+  port: 8381
+
+spring:
+  application:
+    name: student-service
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+kafka:
+  enabled: ${KAFKA_ENABLED:false}
+  topic: student-events
+
+marks-service:
+  url: http://localhost:8382

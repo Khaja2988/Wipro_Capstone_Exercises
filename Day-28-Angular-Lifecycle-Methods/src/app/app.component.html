@@ -1,0 +1,92 @@
+<header class="header">
+  <div class="container header-inner">
+    <div>
+      <h1>Day 28 — Angular Lifecycle Methods</h1>
+      <p>Live demo of all 8 lifecycle hooks with <code>console.log()</code> output &amp; interactive triggers</p>
+    </div>
+    <span class="console-tip">Open DevTools (F12 &rarr; Console) for colored hook logs</span>
+  </div>
+</header>
+
+<main class="container page-stack">
+  <section class="controls-card">
+    <div class="control-buttons">
+      <button type="button" class="btn btn-toggle" [class.destroy]="showChild" (click)="toggleChild()">
+        {{ showChild ? 'Destroy Child (ngOnDestroy)' : 'Mount Child (Init Sequence)' }}
+      </button>
+      <button type="button" class="btn btn-primary" [disabled]="!showChild" (click)="updateInputs()">
+        Change &#64;Input() Values (ngOnChanges)
+      </button>
+      <button type="button" class="btn btn-violet" [disabled]="!showChild" (click)="rotateProjectedContent()">
+        Update Projected &lt;ng-content&gt;
+      </button>
+      <button type="button" class="btn btn-outline" [disabled]="!showChild" (click)="triggerCheckOnly()">
+        Run Check Cycle (No &#64;Input Change)
+      </button>
+      <button type="button" class="btn btn-ghost" (click)="clearLog()">
+        Clear Log
+      </button>
+    </div>
+
+    @if (showChild) {
+      <div class="inline-inputs">
+        <label>
+          Student Name (&#64;Input):
+          <input type="text" [(ngModel)]="studentName" placeholder="Type to fire ngOnChanges" />
+        </label>
+        <label>
+          Marks (&#64;Input):
+          <input type="number" min="0" max="100" [(ngModel)]="marks" />
+        </label>
+      </div>
+    }
+  </section>
+
+  <section>
+    @if (showChild) {
+      <app-lifecycle-demo
+        [studentName]="studentName"
+        [marks]="marks"
+        [cycleCount]="cycleCount"
+        [logCallback]="recordLifecycleEvent"
+      >
+        <p #projectedNote>{{ projectedNoteText }}</p>
+      </app-lifecycle-demo>
+    } @else {
+      <div class="destroyed-banner">
+        <strong>Child Component Destroyed</strong>
+        <p><code>ngOnDestroy()</code> executed and cleaned up the active interval timer. Click <em>Mount Child</em> to run the creation hooks again.</p>
+      </div>
+    }
+  </section>
+
+  <section class="hooks-section">
+    <h2>All 8 Angular Lifecycle Hooks (Execution Order &amp; Live Counts)</h2>
+    <div class="hooks-grid">
+      @for (hook of hooks; track hook.name; let i = $index) {
+        <article class="hook-card" [class]="'hook-card phase-' + hook.phase">
+          <div class="hook-card-head">
+            <span class="order">{{ i + 1 }}</span>
+            <h3>{{ hook.name }}</h3>
+            <span class="counter" [id]="'count-' + hook.name">0</span>
+          </div>
+          <p class="when">{{ hook.when }}</p>
+          <p class="tip">{{ hook.tip }}</p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="log-panel">
+    <div class="log-panel-head">
+      <h2>Live Hook Execution Stream (Newest First)</h2>
+      <span class="legend">
+        <i class="dot init"></i> Init
+        <i class="dot change"></i> Change
+        <i class="dot check"></i> Check
+        <i class="dot destroy"></i> Destroy
+      </span>
+    </div>
+    <div #liveLogContainer class="live-log-list"></div>
+  </section>
+</main>

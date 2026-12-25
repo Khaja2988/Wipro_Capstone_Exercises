@@ -1,0 +1,12 @@
+{
+  "name": "day-23-typescript-fundamentals",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "tsc",
+    "run:all": "npm run build && node dist/ex2-basics.js && node dist/ex3-student-class.js && node dist/ex4-inheritance.js && node dist/ex5-interfaces.js && node dist/ex6-student-array.js"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070b1a"/>
+      <stop offset="48%" stop-color="#111a3e"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="18%" cy="22%" r="42%">
+      <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#4f46e5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="84%" cy="78%" r="44%">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow3" cx="50%" cy="52%" r="36%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="floor" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#020617" stop-opacity="0.82"/>
+    </linearGradient>
+    <linearGradient id="rack" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#1e293b" stop-opacity="0.12"/>
+    </linearGradient>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M 64 0 L 0 0 0 64" fill="none" stroke="#94a3b8" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect width="1920" height="1080" fill="url(#grid)"/>
+  <rect width="1920" height="1080" fill="url(#glow1)"/>
+  <rect width="1920" height="1080" fill="url(#glow2)"/>
+  <rect width="1920" height="1080" fill="url(#glow3)"/>
+
+  <!-- Perspective aisle lines -->
+  <g stroke="#818cf8" stroke-opacity="0.16" stroke-width="1.5">
+    <line x1="960" y1="430" x2="0" y2="1080"/>
+    <line x1="960" y1="430" x2="360" y2="1080"/>
+    <line x1="960" y1="430" x2="1560" y2="1080"/>
+    <line x1="960" y1="430" x2="1920" y2="1080"/>
+    <line x1="960" y1="430" x2="0" y2="120"/>
+    <line x1="960" y1="430" x2="1920" y2="120"/>
+  </g>
+
+  <!-- Left warehouse shelving racks -->
+  <g fill="url(#rack)" stroke="#818cf8" stroke-opacity="0.22" stroke-width="1.2">
+    <rect x="70" y="190" width="210" height="620" rx="6"/>
+    <rect x="330" y="250" width="175" height="520" rx="6"/>
+    <rect x="545" y="305" width="135" height="420" rx="5"/>
+  </g>
+  <!-- Left shelf pallets -->
+  <g fill="#6366f1" fill-opacity="0.2">
+    <rect x="92" y="245" width="76" height="54" rx="4"/>
+    <rect x="180" y="235" width="78" height="64" rx="4"/>
+    <rect x="92" y="365" width="166" height="58" rx="4"/>
+    <rect x="92" y="495" width="72" height="54" rx="4"/>
+    <rect x="176" y="485" width="82" height="64" rx="4"/>
+    <rect x="92" y="625" width="166" height="58" rx="4"/>
+    <rect x="350" y="300" width="135" height="48" rx="4"/>
+    <rect x="350" y="410" width="60" height="48" rx="4"/>
+    <rect x="422" y="402" width="63" height="56" rx="4"/>
+    <rect x="350" y="530" width="135" height="52" rx="4"/>
+    <rect x="562" y="355" width="100" height="38" rx="3"/>
+    <rect x="562" y="445" width="100" height="40" rx="3"/>
+    <rect x="562" y="540" width="100" height="42" rx="3"/>
+  </g>
+
+  <!-- Right warehouse shelving racks -->
+  <g fill="url(#rack)" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1.2">
+    <rect x="1640" y="190" width="210" height="620" rx="6"/>
+    <rect x="1415" y="250" width="175" height="520" rx="6"/>
+    <rect x="1240" y="305" width="135" height="420" rx="5"/>
+  </g>
+  <!-- Right shelf pallets -->
+  <g fill="#38bdf8" fill-opacity="0.18">
+    <rect x="1662" y="240" width="166" height="58" rx="4"/>
+    <rect x="1662" y="365" width="76" height="58" rx="4"/>
+    <rect x="1750" y="375" width="78" height="48" rx="4"/>
+    <rect x="1662" y="495" width="166" height="58" rx="4"/>
+    <rect x="1662" y="625" width="84" height="58" rx="4"/>
+    <rect x="1758" y="620" width="70" height="63" rx="4"/>
+    <rect x="1435" y="300" width="135" height="48" rx="4"/>
+    <rect x="1435" y="415" width="135" height="52" rx="4"/>
+    <rect x="1435" y="530" width="64" height="52" rx="4"/>
+    <rect x="1509" y="526" width="61" height="56" rx="4"/>
+    <rect x="1258" y="355" width="100" height="38" rx="3"/>
+    <rect x="1258" y="445" width="100" height="40" rx="3"/>
+    <rect x="1258" y="540" width="100" height="42" rx="3"/>
+  </g>
+
+  <!-- Overhead smart ceiling lights -->
+  <g fill="#e0e7ff" fill-opacity="0.55">
+    <rect x="860" y="130" width="200" height="6" rx="3"/>
+    <rect x="895" y="210" width="130" height="5" rx="2.5"/>
+    <rect x="920" y="280" width="80" height="4" rx="2"/>
+  </g>
+  <g fill="#a5b4fc" fill-opacity="0.22">
+    <circle cx="240" cy="180" r="95"/>
+    <circle cx="1690" cy="210" r="110"/>
+    <circle cx="1380" cy="820" r="140"/>
+    <circle cx="480" cy="860" r="120"/>
+  </g>
+
+  <rect width="1920" height="600" y="480" fill="url(#floor)"/>
+</svg>

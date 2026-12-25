@@ -1,0 +1,137 @@
+<!-- Exercise 5: Filter Toolbar + Mode Switch (Modern @if/@for/@switch vs Traditional *ngIf/*ngFor/*ngSwitch) -->
+<section class="card toolbar">
+  <div class="filter-group">
+    <label for="dept-filter">Department Filter (Ex 5)</label>
+    <select id="dept-filter" [(ngModel)]="selectedDepartment">
+      @for (d of departments; track d) {
+        <option [value]="d">{{ d === 'ALL' ? 'All Departments' : d }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="filter-group">
+    <label for="search-box">Search Student</label>
+    <input id="search-box" [(ngModel)]="searchText" placeholder="Search by name or email..." />
+  </div>
+
+  <div class="filter-group">
+    <label>Control Flow Syntax</label>
+    <div class="toggle-row">
+      <button type="button" class="btn" [class.active]="syntaxMode === 'modern'" (click)="syntaxMode = 'modern'">
+        Ex 1: &#64;if / &#64;for / &#64;switch
+      </button>
+      <button type="button" class="btn" [class.active]="syntaxMode === 'traditional'" (click)="syntaxMode = 'traditional'">
+        Ex 2: *ngIf / *ngFor / *ngSwitch
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- EXERCISE 1: Modern Built-In Structural Control Flow (@if, @for, @switch) -->
+@if (syntaxMode === 'modern') {
+  <section class="card">
+    <div class="title-row">
+      <h2>Exercise 1: Modern Control Flow (<code>&#64;if</code>, <code>&#64;for</code>, <code>&#64;switch</code>)</h2>
+      <span class="pill">{{ filteredStudents.length }} shown</span>
+    </div>
+
+    @if (filteredStudents.length === 0) {
+      <p class="empty">No students match the selected department or search query.</p>
+    } @else {
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name (UpperCasePipe)</th>
+              <th>Email (LowerCasePipe)</th>
+              <th>Dept</th>
+              <th>Enrolled (DatePipe)</th>
+              <th>Fee (CurrencyPipe)</th>
+              <th>CGPA (DecimalPipe)</th>
+              <th>Marks (ngStyle)</th>
+              <th>Band (&#64;switch + ngClass)</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (s of filteredStudents; track s.studentId) {
+              <!-- Exercise 3: ngClass highlights row based on marks -->
+              <tr [ngClass]="{ 'row-fail': s.marks < 40, 'row-top': s.marks >= 85 }">
+                <td>#{{ s.studentId }}</td>
+                <td><strong>{{ s.studentName | uppercase }}</strong></td>
+                <td class="muted">{{ s.email | lowercase }}</td>
+                <td><span class="dept-chip">{{ s.department }}</span></td>
+                <td>{{ s.enrolledDate | date:'mediumDate' }}</td>
+                <td>{{ s.tuitionFee | currency:'INR':'symbol':'1.0-0' }}</td>
+                <td>{{ s.cgpa | number:'1.2-2' }}</td>
+                <td>
+                  <div class="marks-cell">
+                    <span>{{ s.marks }}%</span>
+                    <div class="track">
+                      <div class="fill" [ngStyle]="{ width: s.marks + '%', background: getBarColor(s.marks) }"></div>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  @switch (getGradeBand(s.marks)) {
+                    @case ('EXCELLENT') { <span class="badge excellent">Excellent</span> }
+                    @case ('GOOD') { <span class="badge good">Good</span> }
+                    @case ('PASS') { <span class="badge pass">Pass</span> }
+                    @default { <span class="badge fail">Needs Retest</span> }
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+}
+
+<!-- EXERCISE 2: Traditional Structural Directives (*ngIf, *ngFor, *ngSwitch) -->
+<section class="card" *ngIf="syntaxMode === 'traditional'">
+  <div class="title-row">
+    <h2>Exercise 2: Traditional Directives (<code>*ngIf</code>, <code>*ngFor</code>, <code>*ngSwitch</code>)</h2>
+    <span class="pill">{{ filteredStudents.length }} shown</span>
+  </div>
+
+  <p class="empty" *ngIf="filteredStudents.length === 0">
+    No students match the selected department or search query.
+  </p>
+
+  <div class="card-grid" *ngIf="filteredStudents.length > 0">
+    <div
+      class="student-card"
+      *ngFor="let s of filteredStudents"
+      [ngClass]="{ 'card-fail': s.marks < 40, 'card-top': s.marks >= 85 }"
+      [ngStyle]="{ borderTop: '4px solid ' + getBarColor(s.marks) }">
+      <div class="title-row">
+        <span class="dept-chip">{{ s.department }}</span>
+        <ng-container [ngSwitch]="getGradeBand(s.marks)">
+          <span class="badge excellent" *ngSwitchCase="'EXCELLENT'">Excellent</span>
+          <span class="badge good" *ngSwitchCase="'GOOD'">Good</span>
+          <span class="badge pass" *ngSwitchCase="'PASS'">Pass</span>
+          <span class="badge fail" *ngSwitchDefault>Needs Retest</span>
+        </ng-container>
+      </div>
+      <h3>{{ s.studentName | uppercase }}</h3>
+      <p class="muted">{{ s.email | lowercase }}</p>
+      <p>Marks: <strong>{{ s.marks }}%</strong> &middot; CGPA: <strong>{{ s.cgpa | number:'1.2-2' }}</strong></p>
+      <p class="muted">Fee: {{ s.tuitionFee | currency:'INR':'symbol':'1.0-0' }} &middot; {{ s.enrolledDate | date:'dd MMM yyyy' }}</p>
+    </div>
+  </div>
+</section>
+
+<!-- Quick Pipes & Directives Summary Reference -->
+<section class="card">
+  <h3>Built-in Pipes &amp; Directives Reference (Exercises 3 &amp; 4)</h3>
+  <div class="ref-grid">
+    <div class="ref-item"><code>uppercase</code><span>Formats student names in uppercase</span></div>
+    <div class="ref-item"><code>lowercase</code><span>Formats email addresses in lowercase</span></div>
+    <div class="ref-item"><code>date:'mediumDate'</code><span>Formats enrollment date cleanly</span></div>
+    <div class="ref-item"><code>currency:'INR'</code><span>Formats tuition fees with &#8377; symbol</span></div>
+    <div class="ref-item"><code>number:'1.2-2'</code><span>Formats CGPA to 2 decimal places (DecimalPipe)</span></div>
+    <div class="ref-item"><code>ngClass / ngStyle</code><span>Highlights top/fail rows and dynamic marks bar</span></div>
+  </div>
+</section>

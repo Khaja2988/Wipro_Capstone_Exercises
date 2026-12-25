@@ -1,0 +1,22 @@
+<header class="header">
+  <div class="brand">
+    <span class="ng-logo">A</span>
+    <span>Student Angular App</span>
+  </div>
+  <nav class="nav">
+    <button
+      type="button"
+      class="nav-btn"
+      [class.active]="activePage === 'home'"
+      (click)="selectPage('home')">
+      Home
+    </button>
+    <button
+      type="button"
+      class="nav-btn"
+      [class.active]="activePage === 'student'"
+      (click)="selectPage('student')">
+      Students
+    </button>
+  </nav>
+</header>

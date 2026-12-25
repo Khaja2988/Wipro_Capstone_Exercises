@@ -1,0 +1,89 @@
+<section class="form-card">
+  <div class="card-head">
+    <div>
+      <span class="tag">FormsModule</span>
+      <h2>Template-Driven Form</h2>
+    </div>
+    <span class="status-pill" [class.valid]="tdForm.valid">
+      {{ tdForm.valid ? 'VALID' : 'INVALID' }}
+    </span>
+  </div>
+
+  <form #tdForm="ngForm" (ngSubmit)="onSubmit(tdForm)" novalidate class="fields">
+    <div class="field">
+      <label for="td-name">Student Name *</label>
+      <input
+        id="td-name"
+        type="text"
+        name="studentName"
+        [(ngModel)]="model.studentName"
+        #nameCtrl="ngModel"
+        required
+        minlength="3"
+        placeholder="e.g. Asha Reddy"
+      />
+      @if (nameCtrl.invalid && (nameCtrl.touched || tdForm.submitted)) {
+        <small class="err">
+          @if (nameCtrl.errors?.['required']) { Name is required. }
+          @else if (nameCtrl.errors?.['minlength']) { Minimum 3 characters required. }
+        </small>
+      }
+    </div>
+
+    <div class="field">
+      <label for="td-dept">Department *</label>
+      <select id="td-dept" name="department" [(ngModel)]="model.department" required>
+        @for (d of departments; track d) {
+          <option [value]="d">{{ d }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="td-email">Email *</label>
+      <input
+        id="td-email"
+        type="email"
+        name="email"
+        [(ngModel)]="model.email"
+        #emailCtrl="ngModel"
+        required
+        email
+        placeholder="asha@example.com"
+      />
+      @if (emailCtrl.invalid && (emailCtrl.touched || tdForm.submitted)) {
+        <small class="err">
+          @if (emailCtrl.errors?.['required']) { Email is required. }
+          @else if (emailCtrl.errors?.['email']) { Enter a valid email address. }
+        </small>
+      }
+    </div>
+
+    <div class="field">
+      <label for="td-marks">Marks (0–100) *</label>
+      <input
+        id="td-marks"
+        type="number"
+        name="marks"
+        [(ngModel)]="model.marks"
+        #marksCtrl="ngModel"
+        required
+        min="0"
+        max="100"
+      />
+      @if (marksCtrl.invalid && (marksCtrl.touched || tdForm.submitted)) {
+        <small class="err">
+          @if (marksCtrl.errors?.['required']) { Marks are required. }
+          @else { Marks must be between 0 and 100. }
+        </small>
+      }
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn btn-indigo">Submit (Template-Driven)</button>
+      <button type="button" class="btn btn-ghost" (click)="tdForm.resetForm({ studentName: '', department: 'CSE', email: '', marks: 85 })">
+        Reset
+      </button>
+    </div>
+  </form>
+</section>

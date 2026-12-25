@@ -1,0 +1,187 @@
+{
+  "info": {
+    "name": "Day-03 JPA Advanced",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Create Department CSE (POST)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8092/departments",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"departmentName\": \"CSE\"\n}",
+          "options": {"raw": {"language": "json"}}
+        }
+      }
+    },
+    {
+      "name": "2. Create Department ECE (POST)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8092/departments",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"departmentName\": \"ECE\"\n}",
+          "options": {"raw": {"language": "json"}}
+        }
+      }
+    },
+    {
+      "name": "3. Create Course Spring Boot (POST)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8092/courses",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"courseName\": \"Spring Boot\",\n  \"credits\": 4\n}",
+          "options": {"raw": {"language": "json"}}
+        }
+      }
+    },
+    {
+      "name": "4. Create Course React JS (POST)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8092/courses",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"courseName\": \"React JS\",\n  \"credits\": 3\n}",
+          "options": {"raw": {"language": "json"}}
+        }
+      }
+    },
+    {
+      "name": "5. Create Student Asha + Address + Dept 1 (POST)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8092/students?departmentId=1",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Asha\",\n  \"email\": \"asha@example.com\",\n  \"marks\": 88,\n  \"address\": {\n    \"city\": \"Hyderabad\",\n    \"state\": \"Telangana\",\n    \"pincode\": \"500001\"\n  }\n}",
+          "options": {"raw": {"language": "json"}}
+        }
+      }
+    },
+    {
+      "name": "6. Create Student Rahul + Address + Dept 2 (POST)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8092/students?departmentId=2",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Rahul\",\n  \"email\": \"rahul@example.com\",\n  \"marks\": 74,\n  \"address\": {\n    \"city\": \"Bengaluru\",\n    \"state\": \"Karnataka\",\n    \"pincode\": \"560001\"\n  }\n}",
+          "options": {"raw": {"language": "json"}}
+        }
+      }
+    },
+    {
+      "name": "7. Create Student Kiran + Address + Dept 1 (POST)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8092/students?departmentId=1",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Kiran\",\n  \"email\": \"kiran@example.com\",\n  \"marks\": 95,\n  \"address\": {\n    \"city\": \"Chennai\",\n    \"state\": \"Tamil Nadu\",\n    \"pincode\": \"600001\"\n  }\n}",
+          "options": {"raw": {"language": "json"}}
+        }
+      }
+    },
+    {
+      "name": "8. Enroll Student 1 in Course 1 (POST M:N)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8092/students/1/courses/1",
+        "header": []
+      }
+    },
+    {
+      "name": "9. Enroll Student 1 in Course 2 (POST M:N)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8092/students/1/courses/2",
+        "header": []
+      }
+    },
+    {
+      "name": "10. Enroll Student 3 in Course 1 (POST M:N)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8092/students/3/courses/1",
+        "header": []
+      }
+    },
+    {
+      "name": "11. Ex1: Pagination (Page 0, Size 2)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8092/students/page?page=0&size=2&sortBy=studentName&direction=asc",
+        "header": []
+      }
+    },
+    {
+      "name": "12. Ex1: Sort by Name (ASC)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8092/students/sort/name?direction=asc",
+        "header": []
+      }
+    },
+    {
+      "name": "13. Ex1: Sort by Marks (DESC)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8092/students/sort/marks?direction=desc",
+        "header": []
+      }
+    },
+    {
+      "name": "14. Ex1: Filter by Department CSE",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8092/students/department/CSE",
+        "header": []
+      }
+    },
+    {
+      "name": "15. Ex3 JPQL: Top Scorers (>= 80)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8092/students/jpql/top-scorers?minMarks=80",
+        "header": []
+      }
+    },
+    {
+      "name": "16. Ex3 JPQL: Search by Name",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8092/students/jpql/search?keyword=a",
+        "header": []
+      }
+    },
+    {
+      "name": "17. Ex3 JPQL: By Course Spring Boot",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8092/students/jpql/course/Spring%20Boot",
+        "header": []
+      }
+    },
+    {
+      "name": "18. Ex3 JPQL: Average Marks",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8092/students/jpql/average-marks",
+        "header": []
+      }
+    }
+  ]
+}

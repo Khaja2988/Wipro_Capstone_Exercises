@@ -1,0 +1,51 @@
+<section class="list-card">
+  <div class="list-head">
+    <div>
+      <span class="badge">StudentListComponent</span>
+      <h2>Students Directory ({{ filteredStudents().length }})</h2>
+    </div>
+    <input
+      type="search"
+      class="search-input"
+      [ngModel]="searchTerm()"
+      (ngModelChange)="searchTerm.set($event)"
+      placeholder="Search by name, dept, or email..."
+    />
+  </div>
+
+  @if (filteredStudents().length > 0) {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Email</th>
+            <th>Marks</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (s of filteredStudents(); track s.studentId) {
+            <tr>
+              <td>#{{ s.studentId }}</td>
+              <td><strong>{{ s.studentName }}</strong></td>
+              <td><span class="dept-pill">{{ s.department }}</span></td>
+              <td>{{ s.email }}</td>
+              <td>
+                <span class="marks" [class.high]="s.marks >= 85">{{ s.marks }}/100</span>
+              </td>
+              <td class="row-actions">
+                <button type="button" class="btn-sm btn-edit" (click)="onEdit(s)">Edit</button>
+                <button type="button" class="btn-sm btn-del" (click)="onDelete(s.studentId)">Delete</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <p class="empty">No matching students found.</p>
+  }
+</section>

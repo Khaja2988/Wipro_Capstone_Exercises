@@ -1,0 +1,17 @@
+<section class="hero">
+  <h1>{{ title }}</h1>
+  <p>{{ subtitle }}</p>
+</section>
+
+<section class="card">
+  <h2>Exercise 3: Angular Project Structure</h2>
+  <p class="muted intro">Key folders and configuration files created in an Angular CLI application:</p>
+  <div class="grid">
+    @for (item of structure; track item.name) {
+      <div class="tile">
+        <code>{{ item.name }}</code>
+        <p>{{ item.purpose }}</p>
+      </div>
+    }
+  </div>
+</section>

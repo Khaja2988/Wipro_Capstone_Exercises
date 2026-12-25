@@ -1,0 +1,48 @@
+<section class="form-card">
+  <div class="card-head">
+    <div>
+      <span class="badge">StudentFormComponent</span>
+      <h2>{{ isEditMode ? 'Update Student (DI)' : 'Add Student (DI)' }}</h2>
+    </div>
+    <span class="di-pill">inject(StudentService)</span>
+  </div>
+
+  @if (errorMsg) {
+    <div class="error-box">{{ errorMsg }}</div>
+  }
+
+  <form class="form-grid" (ngSubmit)="onSubmit()">
+    <label>
+      Student Name
+      <input type="text" name="studentName" [(ngModel)]="studentName" placeholder="e.g. Sneha Verma" required />
+    </label>
+
+    <label>
+      Department
+      <select name="department" [(ngModel)]="department">
+        @for (d of departments; track d) {
+          <option [value]="d">{{ d }}</option>
+        }
+      </select>
+    </label>
+
+    <label>
+      Email
+      <input type="email" name="email" [(ngModel)]="email" placeholder="sneha@example.com" required />
+    </label>
+
+    <label>
+      Marks (0–100)
+      <input type="number" name="marks" min="0" max="100" [(ngModel)]="marks" required />
+    </label>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">
+        {{ isEditMode ? 'Save Changes' : 'Add Student' }}
+      </button>
+      @if (isEditMode) {
+        <button type="button" class="btn btn-ghost" (click)="onCancelEdit()">Cancel</button>
+      }
+    </div>
+  </form>
+</section>

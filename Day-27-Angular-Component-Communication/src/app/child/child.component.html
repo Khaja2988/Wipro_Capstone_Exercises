@@ -1,0 +1,69 @@
+<section class="child-panel">
+  <div class="panel-header">
+    <div>
+      <span class="tag">ChildComponent</span>
+      <h2>Selected Student Inspector</h2>
+    </div>
+    <span class="direction-badge">Parent &rarr; &#64;Input() &nbsp;|&nbsp; &#64;Output() &rarr; Parent</span>
+  </div>
+
+  @if (student) {
+    <div class="detail-grid">
+      <div class="detail-item">
+        <span class="meta">Student ID</span>
+        <strong>#{{ student.studentId }}</strong>
+      </div>
+      <div class="detail-item">
+        <span class="meta">Name</span>
+        <strong>{{ student.studentName }}</strong>
+      </div>
+      <div class="detail-item">
+        <span class="meta">Department</span>
+        <strong>{{ student.department }}</strong>
+      </div>
+      <div class="detail-item">
+        <span class="meta">Email</span>
+        <strong>{{ student.email }}</strong>
+      </div>
+      <div class="detail-item">
+        <span class="meta">Marks</span>
+        <strong>{{ student.marks }} / 100</strong>
+      </div>
+      <div class="detail-item">
+        <span class="meta">Endorsements</span>
+        <strong class="endorse-count">{{ student.endorsements }}</strong>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>Academic Score</span>
+        <span>{{ student.marks }}%</span>
+      </div>
+      <div class="progress-track">
+        <div
+          class="progress-fill"
+          [style.width.%]="student.marks"
+          [style.background]="student.marks >= 85 ? '#0f766e' : student.marks >= 70 ? '#0284c7' : '#d97706'"
+        ></div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn btn-primary" (click)="sendBackToParent()">
+        Emit Selected to Parent (&#64;Output)
+      </button>
+      <button type="button" class="btn btn-accent" (click)="onEndorse()">
+        +1 Endorse Student (&#64;Output)
+      </button>
+      <button type="button" class="btn btn-ghost" (click)="onClear()">
+        Clear Selection
+      </button>
+    </div>
+  } @else {
+    <div class="empty-state">
+      <p>No student received via <code>&#64;Input()</code> yet.</p>
+      <span>Click any reusable <strong>&lt;app-student-card&gt;</strong> above to pass its data into <code>ChildComponent</code>.</span>
+    </div>
+  }
+</section>
