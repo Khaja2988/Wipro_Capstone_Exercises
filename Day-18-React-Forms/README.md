@@ -15,3 +15,13 @@ cd "C:\Users\valik\OneDrive\Desktop\Wipro LabExercises\Day-18-React-Forms"
 npm install
 npm run dev
 ```
+
+## Screenshots (4 of 5)
+
+![Day-18-React-Forms Screenshot 1](screenshots/Screenshot%202026-12-24%20165559.png)
+
+![Day-18-React-Forms Screenshot 2](screenshots/Screenshot%202026-12-24%20165616.png)
+
+![Day-18-React-Forms Screenshot 3](screenshots/Screenshot%202026-12-24%20165628.png)
+
+![Day-18-React-Forms Screenshot 4](screenshots/Screenshot%202026-12-24%20165750.png)

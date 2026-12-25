@@ -23,5 +23,12 @@ Open **http://localhost:4206/**.
 npm run build
 ```
 
-## Screenshots
-Save captured screenshots in `screenshots/` and link 3–4 representative images here.
+## Screenshots (4 of 7)
+
+![Day-30-Angular-Routing-REST Screenshot 1](screenshots/Screenshot%202026-12-25%20085320.png)
+
+![Day-30-Angular-Routing-REST Screenshot 2](screenshots/Screenshot%202026-12-25%20085409.png)
+
+![Day-30-Angular-Routing-REST Screenshot 3](screenshots/Screenshot%202026-12-25%20085414.png)
+
+![Day-30-Angular-Routing-REST Screenshot 4](screenshots/Screenshot%202026-12-25%20085417.png)

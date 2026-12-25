@@ -14,3 +14,13 @@ cd "C:\Users\valik\OneDrive\Desktop\Wipro LabExercises\Day-16-React-Props-State"
 npm install
 npm run dev
 ```
+
+## Screenshots (4 of 5)
+
+![Day-16-React-Props-State Screenshot 1](screenshots/Screenshot%202026-12-24%20155109.png)
+
+![Day-16-React-Props-State Screenshot 2](screenshots/Screenshot%202026-12-24%20155118.png)
+
+![Day-16-React-Props-State Screenshot 3](screenshots/Screenshot%202026-12-24%20155132.png)
+
+![Day-16-React-Props-State Screenshot 4](screenshots/Screenshot%202026-12-24%20155144.png)

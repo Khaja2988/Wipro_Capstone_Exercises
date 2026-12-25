@@ -15,3 +15,13 @@ cd "C:\Users\valik\OneDrive\Desktop\Wipro LabExercises\Day-20-React-Context-Rout
 npm install
 npm run dev
 ```
+
+## Screenshots (4 of 8)
+
+![Day-20-React-Context-Router Screenshot 1](screenshots/Screenshot%202026-12-24%20170725.png)
+
+![Day-20-React-Context-Router Screenshot 2](screenshots/Screenshot%202026-12-24%20170730.png)
+
+![Day-20-React-Context-Router Screenshot 3](screenshots/Screenshot%202026-12-24%20170734.png)
+
+![Day-20-React-Context-Router Screenshot 4](screenshots/Screenshot%202026-12-24%20170739.png)

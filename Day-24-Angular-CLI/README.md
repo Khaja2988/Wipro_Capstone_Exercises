@@ -27,3 +27,13 @@ npm install
 npm start
 ```
 *(Production build: `npm run build`)*
+
+## Screenshots (4 of 6)
+
+![Day-24-Angular-CLI Screenshot 1](screenshots/Screenshot%202026-12-24%20173051.png)
+
+![Day-24-Angular-CLI Screenshot 2](screenshots/Screenshot%202026-12-24%20173059.png)
+
+![Day-24-Angular-CLI Screenshot 3](screenshots/Screenshot%202026-12-24%20173107.png)
+
+![Day-24-Angular-CLI Screenshot 4](screenshots/Screenshot%202026-12-24%20173114.png)

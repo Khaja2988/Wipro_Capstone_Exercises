@@ -14,3 +14,13 @@ cd "C:\Users\valik\OneDrive\Desktop\Wipro LabExercises\Day-19-React-HOC-RenderPr
 npm install
 npm run dev
 ```
+
+## Screenshots (4 of 6)
+
+![Day-19-React-HOC-RenderProps Screenshot 1](screenshots/Screenshot%202026-12-24%20170316.png)
+
+![Day-19-React-HOC-RenderProps Screenshot 2](screenshots/Screenshot%202026-12-24%20170319.png)
+
+![Day-19-React-HOC-RenderProps Screenshot 3](screenshots/Screenshot%202026-12-24%20170325.png)
+
+![Day-19-React-HOC-RenderProps Screenshot 4](screenshots/Screenshot%202026-12-24%20170331.png)

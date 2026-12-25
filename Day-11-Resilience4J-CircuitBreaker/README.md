@@ -43,3 +43,13 @@ stateDiagram-v2
    - `POST http://localhost:8282/api/courses/simulate-failure?enabled=false`
    - Call `GET http://localhost:8281/api/students/1/details` **2 times** → real courses return.
    - `GET http://localhost:8281/api/students/circuit-status` → `"state": "CLOSED"`.
+
+## Screenshots (4 of 4)
+
+![Day-11-Resilience4J-CircuitBreaker Screenshot 1](screenshots/Screenshot%202026-12-24%20151442.png)
+
+![Day-11-Resilience4J-CircuitBreaker Screenshot 2](screenshots/Screenshot%202026-12-24%20151504.png)
+
+![Day-11-Resilience4J-CircuitBreaker Screenshot 3](screenshots/Screenshot%202026-12-24%20151752.png)
+
+![Day-11-Resilience4J-CircuitBreaker Screenshot 4](screenshots/Screenshot%202026-12-24%20151959.png)

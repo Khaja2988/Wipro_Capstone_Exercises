@@ -24,5 +24,12 @@ Open **http://localhost:4208/**.
 npm run build
 ```
 
-## Screenshots
-Save captured screenshots in `screenshots/` and link 3–4 representative images here.
+## Screenshots (4 of 8)
+
+![Day-32-Angular-Material-Dashboard Screenshot 1](screenshots/Screenshot%202026-12-25%20090821.png)
+
+![Day-32-Angular-Material-Dashboard Screenshot 2](screenshots/Screenshot%202026-12-25%20090823.png)
+
+![Day-32-Angular-Material-Dashboard Screenshot 3](screenshots/Screenshot%202026-12-25%20090846.png)
+
+![Day-32-Angular-Material-Dashboard Screenshot 4](screenshots/Screenshot%202026-12-25%20090849.png)

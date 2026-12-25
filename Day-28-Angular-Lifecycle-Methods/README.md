@@ -39,5 +39,12 @@ Open **http://localhost:4204/** and press `F12` → **Console** to view colored 
 npm run build
 ```
 
-## Screenshots
-Save captured screenshots in `screenshots/` and link 3–4 representative images here.
+## Screenshots (4 of 12)
+
+![Day-28-Angular-Lifecycle-Methods Screenshot 1](screenshots/Screenshot%202026-12-25%20083829.png)
+
+![Day-28-Angular-Lifecycle-Methods Screenshot 2](screenshots/Screenshot%202026-12-25%20083834.png)
+
+![Day-28-Angular-Lifecycle-Methods Screenshot 3](screenshots/Screenshot%202026-12-25%20083836.png)
+
+![Day-28-Angular-Lifecycle-Methods Screenshot 4](screenshots/Screenshot%202026-12-25%20083845.png)

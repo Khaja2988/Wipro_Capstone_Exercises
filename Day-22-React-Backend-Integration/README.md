@@ -26,3 +26,13 @@ Complete **React Student Management mini-project** integrated with the **Spring 
    npm run dev
    ```
 Open **`http://localhost:5182`**.
+
+## Screenshots (4 of 7)
+
+![Day-22-React-Backend-Integration Screenshot 1](screenshots/Screenshot%202026-12-24%20171559.png)
+
+![Day-22-React-Backend-Integration Screenshot 2](screenshots/Screenshot%202026-12-24%20171606.png)
+
+![Day-22-React-Backend-Integration Screenshot 3](screenshots/Screenshot%202026-12-24%20171628.png)
+
+![Day-22-React-Backend-Integration Screenshot 4](screenshots/Screenshot%202026-12-24%20171637.png)

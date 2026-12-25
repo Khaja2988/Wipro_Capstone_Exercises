@@ -30,5 +30,12 @@ Open **http://localhost:4205/**.
 npm run build
 ```
 
-## Screenshots
-Save captured screenshots in `screenshots/` and link 3–4 representative images here.
+## Screenshots (4 of 7)
+
+![Day-29-Angular-Services-DI Screenshot 1](screenshots/Screenshot%202026-12-25%20084541.png)
+
+![Day-29-Angular-Services-DI Screenshot 2](screenshots/Screenshot%202026-12-25%20084543.png)
+
+![Day-29-Angular-Services-DI Screenshot 3](screenshots/Screenshot%202026-12-25%20084557.png)
+
+![Day-29-Angular-Services-DI Screenshot 4](screenshots/Screenshot%202026-12-25%20084601.png)

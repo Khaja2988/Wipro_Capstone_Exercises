@@ -18,5 +18,12 @@ Open **http://localhost:4207/**.
 npm run build
 ```
 
-## Screenshots
-Save captured screenshots in `screenshots/` and link 3–4 representative images here.
+## Screenshots (4 of 6)
+
+![Day-31-Angular-Forms Screenshot 1](screenshots/Screenshot%202026-12-25%20090205.png)
+
+![Day-31-Angular-Forms Screenshot 2](screenshots/Screenshot%202026-12-25%20090234.png)
+
+![Day-31-Angular-Forms Screenshot 3](screenshots/Screenshot%202026-12-25%20090236.png)
+
+![Day-31-Angular-Forms Screenshot 4](screenshots/Screenshot%202026-12-25%20090242.png)

@@ -22,3 +22,13 @@ node "nodejs-servers/core-concepts-demo.js"
 node "nodejs-servers/basic-server.js"          # http://localhost:3011
 node "nodejs-servers/student-json-server.js"   # http://localhost:3012/students
 ```
+
+## Screenshots (4 of 11)
+
+![Day-21-Routing-And-NodeJS Screenshot 1](screenshots/Screenshot%202026-12-24%20171114.png)
+
+![Day-21-Routing-And-NodeJS Screenshot 2](screenshots/Screenshot%202026-12-24%20171120.png)
+
+![Day-21-Routing-And-NodeJS Screenshot 3](screenshots/Screenshot%202026-12-24%20171122.png)
+
+![Day-21-Routing-And-NodeJS Screenshot 4](screenshots/Screenshot%202026-12-24%20171125.png)

@@ -35,3 +35,13 @@ npm run dev
 node "nodejs-demo/basic-server.js"          # http://localhost:3001
 node "nodejs-demo/student-json-server.js"   # http://localhost:3002/students
 ```
+
+## Screenshots (4 of 9)
+
+![Day-14-to-23-React-JS Screenshot 1](screenshots/Screenshot%202026-12-24%20153841.png)
+
+![Day-14-to-23-React-JS Screenshot 2](screenshots/Screenshot%202026-12-24%20153849.png)
+
+![Day-14-to-23-React-JS Screenshot 3](screenshots/Screenshot%202026-12-24%20153915.png)
+
+![Day-14-to-23-React-JS Screenshot 4](screenshots/Screenshot%202026-12-24%20153918.png)

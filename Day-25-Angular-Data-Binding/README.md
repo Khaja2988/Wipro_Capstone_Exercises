@@ -16,3 +16,13 @@ cd "C:\Users\valik\OneDrive\Desktop\Wipro LabExercises\Day-25-Angular-Data-Bindi
 npm install
 npm start
 ```
+
+## Screenshots (4 of 7)
+
+![Day-25-Angular-Data-Binding Screenshot 1](screenshots/Screenshot%202026-12-25%20081142.png)
+
+![Day-25-Angular-Data-Binding Screenshot 2](screenshots/Screenshot%202026-12-25%20081148.png)
+
+![Day-25-Angular-Data-Binding Screenshot 3](screenshots/Screenshot%202026-12-25%20081152.png)
+
+![Day-25-Angular-Data-Binding Screenshot 4](screenshots/Screenshot%202026-12-25%20081154.png)

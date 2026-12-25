@@ -15,3 +15,13 @@ cd "C:\Users\valik\OneDrive\Desktop\Wipro LabExercises\Day-26-Angular-Directives
 npm install
 npm start
 ```
+
+## Screenshots (4 of 9)
+
+![Day-26-Angular-Directives-Pipes Screenshot 1](screenshots/Screenshot%202026-12-25%20081934.png)
+
+![Day-26-Angular-Directives-Pipes Screenshot 2](screenshots/Screenshot%202026-12-25%20081938.png)
+
+![Day-26-Angular-Directives-Pipes Screenshot 3](screenshots/Screenshot%202026-12-25%20081941.png)
+
+![Day-26-Angular-Directives-Pipes Screenshot 4](screenshots/Screenshot%202026-12-25%20081945.png)

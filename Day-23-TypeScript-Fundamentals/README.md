@@ -16,3 +16,13 @@ cd "C:\Users\valik\OneDrive\Desktop\Wipro LabExercises\Day-23-TypeScript-Fundame
 npm install
 npm run run:all
 ```
+
+## Screenshots (4 of 4)
+
+![Day-23-TypeScript-Fundamentals Screenshot 1](screenshots/Screenshot%202026-12-24%20172212.png)
+
+![Day-23-TypeScript-Fundamentals Screenshot 2](screenshots/Screenshot%202026-12-24%20172223.png)
+
+![Day-23-TypeScript-Fundamentals Screenshot 3](screenshots/Screenshot%202026-12-24%20172231.png)
+
+![Day-23-TypeScript-Fundamentals Screenshot 4](screenshots/Screenshot%202026-12-24%20172236.png)

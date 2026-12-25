@@ -14,3 +14,13 @@ cd "C:\Users\valik\OneDrive\Desktop\Wipro LabExercises\Day-17-React-Events-Refs-
 npm install
 npm run dev
 ```
+
+## Screenshots (4 of 8)
+
+![Day-17-React-Events-Refs-Lifecycle Screenshot 1](screenshots/Screenshot%202026-12-24%20155547.png)
+
+![Day-17-React-Events-Refs-Lifecycle Screenshot 2](screenshots/Screenshot%202026-12-24%20155641.png)
+
+![Day-17-React-Events-Refs-Lifecycle Screenshot 3](screenshots/Screenshot%202026-12-24%20155644.png)
+
+![Day-17-React-Events-Refs-Lifecycle Screenshot 4](screenshots/Screenshot%202026-12-24%20155647.png)
