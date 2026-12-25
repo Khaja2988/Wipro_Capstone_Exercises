@@ -16,6 +16,34 @@ Full-stack microservices capstone built with **React JS (Vite)** + **Spring Boot
 | `notification-service` | `9007` | `ims_notification_db` |
 | `frontend` (React + Vite) | `5173` | — |
 
+## Architecture Diagram
+```mermaid
+flowchart TB
+    UI["React JS + Vite Frontend\nhttp://localhost:5173"] -->|JWT Bearer Token| GW["API Gateway (:8088)\nJWT Validation + RBAC + CORS"]
+    GW -.-> E["Eureka Server (:8761)\nService Discovery"]
+
+    GW --> AUTH["auth-service (:9001)\nSpring Security + JWT"]
+    GW --> PROD["product-service (:9002)\nProducts & Categories"]
+    GW --> SUP["supplier-service (:9003)\nSuppliers"]
+    GW --> WH["warehouse-service (:9004)\nWarehouses"]
+    GW --> INV["inventory-service (:9005)\nStock In/Out & Reports"]
+    GW --> PO["purchase-order-service (:9006)\nPurchase Orders"]
+    GW --> NOTIF["notification-service (:9007)\nLow-Stock Alerts"]
+
+    INV -->|"Kafka Producer\nlow-stock-alerts"| K[["Apache Kafka (:9092)"]]
+    K -->|"Kafka Consumer"| NOTIF
+    INV -.->|"REST Fallback (OpenFeign)"| NOTIF
+    PO -->|"OpenFeign Auto-Restock\n(on RECEIVED)"| INV
+
+    AUTH --> DB1[("ims_auth_db")]
+    PROD --> DB2[("ims_product_db")]
+    SUP --> DB3[("ims_supplier_db")]
+    WH --> DB4[("ims_warehouse_db")]
+    INV --> DB5[("ims_inventory_db")]
+    PO --> DB6[("ims_po_db")]
+    NOTIF --> DB7[("ims_notification_db")]
+```
+
 ## Demo Accounts (Auto-Seeded)
 | Role | Email | Password |
 |---|---|---|
