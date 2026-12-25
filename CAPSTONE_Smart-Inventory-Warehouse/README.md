@@ -17,6 +17,9 @@ Full-stack microservices capstone built with **React JS (Vite)** + **Spring Boot
 | `frontend` (React + Vite) | `5173` | — |
 
 ## Architecture Diagram
+
+![SmartStock IMS Microservices Architecture Diagram](documentation/architecture-diagram.svg)
+
 ```mermaid
 flowchart TB
     UI["React JS + Vite Frontend\nhttp://localhost:5173"] -->|JWT Bearer Token| GW["API Gateway (:8088)\nJWT Validation + RBAC + CORS"]

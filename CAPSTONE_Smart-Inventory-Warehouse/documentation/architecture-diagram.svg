@@ -1,0 +1,248 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="1280" height="760" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="760" fill="#f8fafc"/>
+
+  <!-- Outer System Boundary -->
+  <rect x="20" y="18" width="1240" height="724" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="20" y="18" width="1240" height="46" rx="14" fill="#0f172a"/>
+  <rect x="20" y="44" width="1240" height="20" fill="#0f172a"/>
+  <text x="42" y="47" fill="#ffffff" font-size="16" font-weight="700">SmartStock IMS — Microservices System Architecture</text>
+  <text x="1240" y="47" text-anchor="end" fill="#94a3b8" font-size="12">Spring Boot 3.2.5 · Spring Cloud · React + Vite · MySQL · Apache Kafka</text>
+
+  <!-- Zone 1: Client & Gateway (Left) -->
+  <rect x="38" y="80" width="235" height="585" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="5,4"/>
+  <text x="52" y="102" fill="#475569" font-size="11.5" font-weight="700" letter-spacing="0.8">CLIENT &amp; EDGE LAYER</text>
+
+  <!-- React Frontend Box -->
+  <g filter="url(#shadow)">
+    <rect x="56" y="122" width="198" height="108" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+    <rect x="56" y="122" width="198" height="28" rx="8" fill="#0284c7"/>
+    <text x="155" y="141" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">React JS + Vite UI</text>
+    <text x="155" y="170" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">http://localhost:5173</text>
+    <text x="155" y="190" text-anchor="middle" fill="#475569" font-size="11">Role-Based Dashboard</text>
+    <text x="155" y="208" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="600">JWT Bearer Auth</text>
+  </g>
+
+  <!-- API Gateway Box -->
+  <g filter="url(#shadow)">
+    <rect x="56" y="295" width="198" height="118" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+    <rect x="56" y="295" width="198" height="28" rx="8" fill="#7c3aed"/>
+    <text x="155" y="314" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">API Gateway (:8088)</text>
+    <text x="155" y="344" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">Spring Cloud Gateway</text>
+    <text x="155" y="364" text-anchor="middle" fill="#475569" font-size="11">JwtAuthGlobalFilter</text>
+    <text x="155" y="382" text-anchor="middle" fill="#6d28d9" font-size="11" font-weight="600">RBAC (ADMIN / EMPLOYEE)</text>
+    <text x="155" y="399" text-anchor="middle" fill="#475569" font-size="10.5">lb:// LoadBalanced Routing</text>
+  </g>
+
+  <!-- Eureka Server Box -->
+  <g filter="url(#shadow)">
+    <rect x="56" y="492" width="198" height="106" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+    <rect x="56" y="492" width="198" height="28" rx="8" fill="#16a34a"/>
+    <text x="155" y="511" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">Eureka Server (:8761)</text>
+    <text x="155" y="542" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">Service Discovery</text>
+    <text x="155" y="562" text-anchor="middle" fill="#475569" font-size="11">Registers All 8 Clients</text>
+    <text x="155" y="580" text-anchor="middle" fill="#15803d" font-size="11" font-weight="600">Health &amp; Instance Registry</text>
+  </g>
+
+  <!-- Frontend -> Gateway -->
+  <line x1="155" y1="230" x2="155" y2="288" stroke="#0284c7" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+  <text x="164" y="264" fill="#0369a1" font-size="10.5" font-weight="600">REST + JWT</text>
+
+  <!-- Gateway <-> Eureka -->
+  <line x1="155" y1="413" x2="155" y2="485" stroke="#16a34a" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <text x="164" y="454" fill="#15803d" font-size="10.5" font-weight="600">Resolve lb://</text>
+
+  <!-- Zone 2: Microservices Layer (Center) -->
+  <rect x="292" y="80" width="676" height="585" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="5,4"/>
+  <text x="308" y="102" fill="#475569" font-size="11.5" font-weight="700" letter-spacing="0.8">SPRING BOOT MICROSERVICES LAYER (PORTS 9001–9007)</text>
+
+  <!-- Distribution Bus from Gateway -->
+  <line x1="254" y1="354" x2="316" y2="354" stroke="#475569" stroke-width="2.2"/>
+  <line x1="316" y1="158" x2="316" y2="612" stroke="#475569" stroke-width="2"/>
+
+  <!-- Helper macro layout: 7 services stacked cleanly in 2 columns or 7 rows -->
+  <!-- Row 1: auth-service (:9001) -->
+  <line x1="316" y1="158" x2="342" y2="158" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <g filter="url(#shadow)">
+    <rect x="348" y="124" width="278" height="66" rx="8" fill="#ffffff" stroke="#e11d48" stroke-width="1.8"/>
+    <rect x="348" y="124" width="10" height="66" rx="4" fill="#e11d48"/>
+    <text x="370" y="147" fill="#0f172a" font-size="13" font-weight="700">auth-service</text>
+    <text x="614" y="147" text-anchor="end" fill="#e11d48" font-size="11.5" font-weight="700">:9001</text>
+    <text x="370" y="166" fill="#475569" font-size="11">Spring Security · BCrypt · HS256 JWT</text>
+    <text x="370" y="181" fill="#64748b" font-size="10.5">/api/auth/** · /api/users</text>
+  </g>
+
+  <!-- Row 2: product-service (:9002) -->
+  <line x1="316" y1="234" x2="342" y2="234" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <g filter="url(#shadow)">
+    <rect x="348" y="200" width="278" height="66" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+    <rect x="348" y="200" width="10" height="66" rx="4" fill="#2563eb"/>
+    <text x="370" y="223" fill="#0f172a" font-size="13" font-weight="700">product-service</text>
+    <text x="614" y="223" text-anchor="end" fill="#2563eb" font-size="11.5" font-weight="700">:9002</text>
+    <text x="370" y="242" fill="#475569" font-size="11">Products · Categories · SKU Catalog</text>
+    <text x="370" y="257" fill="#64748b" font-size="10.5">/api/products/** · /api/categories/**</text>
+  </g>
+
+  <!-- Row 3: supplier-service (:9003) -->
+  <line x1="316" y1="310" x2="342" y2="310" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <g filter="url(#shadow)">
+    <rect x="348" y="276" width="278" height="66" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.8"/>
+    <rect x="348" y="276" width="10" height="66" rx="4" fill="#0284c7"/>
+    <text x="370" y="299" fill="#0f172a" font-size="13" font-weight="700">supplier-service</text>
+    <text x="614" y="299" text-anchor="end" fill="#0284c7" font-size="11.5" font-weight="700">:9003</text>
+    <text x="370" y="318" fill="#475569" font-size="11">Vendor &amp; Supplier Management</text>
+    <text x="370" y="333" fill="#64748b" font-size="10.5">/api/suppliers/**</text>
+  </g>
+
+  <!-- Row 4: warehouse-service (:9004) -->
+  <line x1="316" y1="386" x2="342" y2="386" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <g filter="url(#shadow)">
+    <rect x="348" y="352" width="278" height="66" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="1.8"/>
+    <rect x="348" y="352" width="10" height="66" rx="4" fill="#0d9488"/>
+    <text x="370" y="375" fill="#0f172a" font-size="13" font-weight="700">warehouse-service</text>
+    <text x="614" y="375" text-anchor="end" fill="#0d9488" font-size="11.5" font-weight="700">:9004</text>
+    <text x="370" y="394" fill="#475569" font-size="11">Hubs · Capacity · Location Tracking</text>
+    <text x="370" y="409" fill="#64748b" font-size="10.5">/api/warehouses/**</text>
+  </g>
+
+  <!-- Row 5: inventory-service (:9005) -->
+  <line x1="316" y1="462" x2="342" y2="462" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <g filter="url(#shadow)">
+    <rect x="348" y="428" width="278" height="66" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+    <rect x="348" y="428" width="10" height="66" rx="4" fill="#d97706"/>
+    <text x="370" y="451" fill="#0f172a" font-size="13" font-weight="700">inventory-service</text>
+    <text x="614" y="451" text-anchor="end" fill="#d97706" font-size="11.5" font-weight="700">:9005</text>
+    <text x="370" y="470" fill="#475569" font-size="11">Stock In/Out · Reports · Kafka Producer</text>
+    <text x="370" y="485" fill="#64748b" font-size="10.5">/api/inventory/** · Threshold Check</text>
+  </g>
+
+  <!-- Row 6: purchase-order-service (:9006) -->
+  <line x1="316" y1="538" x2="342" y2="538" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <g filter="url(#shadow)">
+    <rect x="348" y="504" width="278" height="66" rx="8" fill="#ffffff" stroke="#9333ea" stroke-width="1.8"/>
+    <rect x="348" y="504" width="10" height="66" rx="4" fill="#9333ea"/>
+    <text x="370" y="527" fill="#0f172a" font-size="13" font-weight="700">purchase-order-service</text>
+    <text x="614" y="527" text-anchor="end" fill="#9333ea" font-size="11.5" font-weight="700">:9006</text>
+    <text x="370" y="546" fill="#475569" font-size="11">PO Lifecycle · OpenFeign Auto-Restock</text>
+    <text x="370" y="561" fill="#64748b" font-size="10.5">/api/purchase-orders/**</text>
+  </g>
+
+  <!-- Row 7: notification-service (:9007) -->
+  <line x1="316" y1="612" x2="342" y2="612" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <g filter="url(#shadow)">
+    <rect x="348" y="580" width="278" height="66" rx="8" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+    <rect x="348" y="580" width="10" height="66" rx="4" fill="#ea580c"/>
+    <text x="370" y="603" fill="#0f172a" font-size="13" font-weight="700">notification-service</text>
+    <text x="614" y="603" text-anchor="end" fill="#ea580c" font-size="11.5" font-weight="700">:9007</text>
+    <text x="370" y="622" fill="#475569" font-size="11">Low-Stock Alerts · Kafka Consumer</text>
+    <text x="370" y="637" fill="#64748b" font-size="10.5">/api/notifications/**</text>
+  </g>
+
+  <!-- Event Bus & OpenFeign Column (Inside Center-Right) -->
+  <g filter="url(#shadow)">
+    <rect x="688" y="428" width="256" height="96" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+    <rect x="688" y="428" width="256" height="28" rx="8" fill="#d97706"/>
+    <text x="816" y="447" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">Apache Kafka (:9092)</text>
+    <text x="816" y="476" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">Topic: low-stock-alerts</text>
+    <text x="816" y="495" text-anchor="middle" fill="#78350f" font-size="11">Async Event Streaming</text>
+    <text x="816" y="512" text-anchor="middle" fill="#92400e" font-size="10.5">(+ OpenFeign REST Fallback)</text>
+  </g>
+
+  <!-- Swagger / Testing Card (Top-Right of Center Zone) -->
+  <g filter="url(#shadow)">
+    <rect x="688" y="124" width="256" height="142" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+    <rect x="688" y="124" width="256" height="28" rx="8" fill="#15803d"/>
+    <text x="816" y="143" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">Docs, Testing &amp; Quality</text>
+    <text x="706" y="175" fill="#0f172a" font-size="11.5" font-weight="600">• Swagger / OpenAPI UI (:9001–:9007)</text>
+    <text x="706" y="197" fill="#0f172a" font-size="11.5" font-weight="600">• JUnit 5 + Mockito (7/7 Tests Pass)</text>
+    <text x="706" y="219" fill="#0f172a" font-size="11.5" font-weight="600">• Postman Collection (End-to-End)</text>
+    <text x="706" y="241" fill="#0f172a" font-size="11.5" font-weight="600">• Docker Compose (Kafka + Zookeeper)</text>
+  </g>
+
+  <!-- Inventory -> Kafka -->
+  <line x1="626" y1="461" x2="682" y2="461" stroke="#d97706" stroke-width="2.2" marker-end="url(#arrow-orange)"/>
+  <!-- Kafka -> Notification -->
+  <path d="M 816 524 L 816 613 L 632 613" fill="none" stroke="#d97706" stroke-width="2.2" marker-end="url(#arrow-orange)"/>
+  <text x="824" y="576" fill="#b45309" font-size="10.5" font-weight="600">Consume Alert</text>
+
+  <!-- PO -> Inventory (OpenFeign Auto-Restock) -->
+  <path d="M 626 532 L 656 532 L 656 478 L 632 478" fill="none" stroke="#0d9488" stroke-width="2" marker-end="url(#arrow-teal)"/>
+  <text x="660" y="556" fill="#0f766e" font-size="10" font-weight="700">OpenFeign</text>
+  <text x="660" y="568" fill="#0f766e" font-size="10" font-weight="700">Restock</text>
+
+  <!-- Zone 3: MySQL Database Layer (Right) -->
+  <rect x="986" y="80" width="256" height="585" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="5,4"/>
+  <text x="1002" y="102" fill="#475569" font-size="11.5" font-weight="700" letter-spacing="0.8">MYSQL 8 DATABASE LAYER</text>
+
+  <!-- 7 DB Boxes -->
+  <g stroke="#0369a1" stroke-width="1.6" fill="#ffffff" filter="url(#shadow)">
+    <rect x="1014" y="132" width="200" height="50" rx="8"/>
+    <rect x="1014" y="208" width="200" height="50" rx="8"/>
+    <rect x="1014" y="284" width="200" height="50" rx="8"/>
+    <rect x="1014" y="360" width="200" height="50" rx="8"/>
+    <rect x="1014" y="436" width="200" height="50" rx="8"/>
+    <rect x="1014" y="512" width="200" height="50" rx="8"/>
+    <rect x="1014" y="588" width="200" height="50" rx="8"/>
+  </g>
+  <!-- DB Labels -->
+  <g font-size="12" font-weight="700" fill="#0f172a">
+    <text x="1032" y="155">ims_auth_db</text>
+    <text x="1032" y="231">ims_product_db</text>
+    <text x="1032" y="307">ims_supplier_db</text>
+    <text x="1032" y="383">ims_warehouse_db</text>
+    <text x="1032" y="459">ims_inventory_db</text>
+    <text x="1032" y="535">ims_po_db</text>
+    <text x="1032" y="611">ims_notification_db</text>
+  </g>
+  <g font-size="10.5" fill="#64748b">
+    <text x="1032" y="172">Users &amp; Roles</text>
+    <text x="1032" y="248">Products &amp; Categories</text>
+    <text x="1032" y="324">Suppliers</text>
+    <text x="1032" y="400">Warehouses</text>
+    <text x="1032" y="476">Stock &amp; Movements</text>
+    <text x="1032" y="552">Purchase Orders</text>
+    <text x="1032" y="628">Low-Stock Alerts</text>
+  </g>
+
+  <!-- Service -> DB connectors -->
+  <g stroke="#0369a1" stroke-width="1.8" marker-end="url(#arrow-blue)">
+    <line x1="626" y1="157" x2="1008" y2="157"/>
+    <line x1="626" y1="233" x2="1008" y2="233"/>
+    <line x1="626" y1="309" x2="1008" y2="309"/>
+    <line x1="626" y1="385" x2="1008" y2="385"/>
+    <path d="M 626 444 L 664 444 L 664 412 L 964 412 L 964 461 L 1008 461" fill="none"/>
+    <line x1="626" y1="537" x2="1008" y2="537"/>
+    <line x1="626" y1="613" x2="1008" y2="613"/>
+  </g>
+
+  <!-- Footer Legend -->
+  <rect x="38" y="680" width="1204" height="46" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <circle cx="64" cy="703" r="6" fill="#0284c7"/>
+  <text x="78" y="707" fill="#334155" font-size="11.5" font-weight="600">REST / JPA (MySQL)</text>
+  <circle cx="235" cy="703" r="6" fill="#7c3aed"/>
+  <text x="249" y="707" fill="#334155" font-size="11.5" font-weight="600">Gateway JWT &amp; RBAC</text>
+  <circle cx="415" cy="703" r="6" fill="#16a34a"/>
+  <text x="429" y="707" fill="#334155" font-size="11.5" font-weight="600">Eureka Service Discovery</text>
+  <circle cx="620" cy="703" r="6" fill="#d97706"/>
+  <text x="634" y="707" fill="#334155" font-size="11.5" font-weight="600">Kafka Event Streaming</text>
+  <circle cx="810" cy="703" r="6" fill="#0d9488"/>
+  <text x="824" y="707" fill="#334155" font-size="11.5" font-weight="600">OpenFeign Auto-Restock</text>
+</svg>
