@@ -102,11 +102,11 @@ See `documentation/ARCHITECTURE.md` for the full Mermaid diagram, RBAC matrix, K
 - **Unit Tests:** `AuthServiceTest` (`4/4` pass) + `InventoryServiceTest` (`3/3` pass) — **`7/7` JUnit 5 + Mockito tests passing**
 - **Eureka Status:** `UP_8_` (all 8 Spring Cloud client services registered & verified)
 
-## Screenshots (4 of 36)
+## Screenshots (4 of 38)
 
-![CAPSTONE_Smart-Inventory-Warehouse Screenshot 1](Screenshots/Screenshot%202026-12-23%20172854.png)
+![CAPSTONE_Smart-Inventory-Warehouse Docker Desktop 1](Screenshots/Screenshot%202026-12-28%20095523.png)
 
-![CAPSTONE_Smart-Inventory-Warehouse Screenshot 2](Screenshots/Screenshot%202026-12-24%20093742.png)
+![CAPSTONE_Smart-Inventory-Warehouse Docker Desktop 2](Screenshots/Screenshot%202026-12-28%20095531.png)
 
 ![CAPSTONE_Smart-Inventory-Warehouse Screenshot 3](Screenshots/Screenshot%202026-12-24%20094005.png)
 

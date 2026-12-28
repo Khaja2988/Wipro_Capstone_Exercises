@@ -37,6 +37,6 @@ Complete repository of **Days 01–32** Full-Stack labs (Spring Boot, Microservi
 | [Day-30-Angular-Routing-REST](Day-30-Angular-Routing-REST/README.md) | Angular Routing & REST API (pp. 14–15) | `/home`, `/students`, `/students/:id`, `/add-student`, `HttpClient` | `4206` | 7 |
 | [Day-31-Angular-Forms](Day-31-Angular-Forms/README.md) | Angular Forms (p. 15) | Template-Driven (`FormsModule`), Reactive (`FormBuilder`), Validators | `4207` | 6 |
 | [Day-32-Angular-Material-Dashboard](Day-32-Angular-Material-Dashboard/README.md) | Angular Material Dashboard (p. 15) | `MatToolbar`, `MatSidenav`, `MatTable`, `MatPaginator`, `MatSort`, `MatDialog` | `4208` | 8 |
-| [**CAPSTONE_Smart-Inventory-Warehouse**](CAPSTONE_Smart-Inventory-Warehouse/README.md) | **Smart Inventory & Warehouse Management** | **React + Vite, 9 Spring Boot Services, JWT/RBAC, MySQL, Kafka, OpenFeign, Swagger, JUnit/Mockito** | **`5173`, `8761`, `8088`, `9001–9007`** | **36** |
+| [**CAPSTONE_Smart-Inventory-Warehouse**](CAPSTONE_Smart-Inventory-Warehouse/README.md) | **Smart Inventory & Warehouse Management** | **React + Vite, 9 Spring Boot Services, JWT/RBAC, MySQL, Kafka, OpenFeign, Swagger, JUnit/Mockito** | **`5173`, `8761`, `8088`, `9001–9007`** | **38** |
 
 > All projects include source code, database scripts where applicable, documentation, and captured execution screenshots.
