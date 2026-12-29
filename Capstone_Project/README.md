@@ -74,13 +74,13 @@ Run `database/init_databases.sql` in MySQL Workbench.
 
 Using PowerShell:
 ```powershell
-cd "C:\Users\valik\OneDrive\Desktop\Wipro LabExercises\CAPSTONE_Smart-Inventory-Warehouse\<service-folder>"
+cd "C:\Users\valik\OneDrive\Desktop\Wipro LabExercises\Capstone_Project\Backend\<service-folder>"
 & "C:\Users\valik\.m2\wrapper\dists\apache-maven-3.9.16\0daed3be3ebd1c706f0e69e8b07c6b73f5cc4ea3dfce72a8d0ec2e849ca2ddb0\bin\mvn.cmd" spring-boot:run
 ```
 
 ### 4. Start Frontend
 ```powershell
-cd "C:\Users\valik\OneDrive\Desktop\Wipro LabExercises\CAPSTONE_Smart-Inventory-Warehouse\frontend"
+cd "C:\Users\valik\OneDrive\Desktop\Wipro LabExercises\Capstone_Project\Frontend"
 npm install
 npm run dev
 ```

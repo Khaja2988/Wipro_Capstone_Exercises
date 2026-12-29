@@ -40,13 +40,13 @@ services:
       KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
 
   eureka-server:
-    build: ./eureka-server
+    build: ./Backend/eureka-server
     container_name: ims-eureka-server
     ports:
       - "8761:8761"
 
   api-gateway:
-    build: ./api-gateway
+    build: ./Backend/api-gateway
     container_name: ims-api-gateway
     depends_on:
       - eureka-server
@@ -56,7 +56,7 @@ services:
       EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
 
   auth-service:
-    build: ./auth-service
+    build: ./Backend/auth-service
     container_name: ims-auth-service
     depends_on:
       mysql:
@@ -71,7 +71,7 @@ services:
       EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
 
   product-service:
-    build: ./product-service
+    build: ./Backend/product-service
     container_name: ims-product-service
     depends_on:
       mysql:
@@ -86,7 +86,7 @@ services:
       EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
 
   supplier-service:
-    build: ./supplier-service
+    build: ./Backend/supplier-service
     container_name: ims-supplier-service
     depends_on:
       mysql:
@@ -101,7 +101,7 @@ services:
       EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
 
   warehouse-service:
-    build: ./warehouse-service
+    build: ./Backend/warehouse-service
     container_name: ims-warehouse-service
     depends_on:
       mysql:
@@ -116,7 +116,7 @@ services:
       EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
 
   inventory-service:
-    build: ./inventory-service
+    build: ./Backend/inventory-service
     container_name: ims-inventory-service
     depends_on:
       mysql:
@@ -135,7 +135,7 @@ services:
       EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
 
   purchase-order-service:
-    build: ./purchase-order-service
+    build: ./Backend/purchase-order-service
     container_name: ims-purchase-order-service
     depends_on:
       mysql:
@@ -150,7 +150,7 @@ services:
       EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
 
   notification-service:
-    build: ./notification-service
+    build: ./Backend/notification-service
     container_name: ims-notification-service
     depends_on:
       mysql:
@@ -169,7 +169,7 @@ services:
       EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
 
   frontend:
-    build: ./frontend
+    build: ./Frontend
     container_name: ims-frontend
     depends_on:
       - api-gateway
